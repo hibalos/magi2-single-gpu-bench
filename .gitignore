@@ -1,0 +1,25 @@
+# Python / virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model checkpoints & sidecars (do not commit multi-GB weights)
+models/
+*.safetensors
+*.pth
+*.pyt
+*.gguf
+*.bin
+d_sidecar*/
+
+# Local outputs & raw logs (publish only audited comparison assets)
+outputs/
+out/
+*.wav
+*.rgb
+*.log
+*.zip
+.DS_Store
+Thumbs.db

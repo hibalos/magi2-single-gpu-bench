@@ -1,0 +1,274 @@
+{
+  "description": "Relative-path comparison video manifest for MAGI-2 single-GPU benchmarks (X-compliant 2x2 ~1.53:1 layouts).",
+  "usage": "python3 scripts/make_comparison_videos.py --manifest comparisons/manifest.json --base-dir <DIR_WITH_SOURCE_MP4S> --out-dir comparisons",
+  "comparisons": [
+    {
+      "output": "cmp_01_PRO6000_25fps_taiko_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 366,
+      "header_h": 64,
+      "title_size": 21,
+      "sub_size": 15,
+      "fps": "25",
+      "audio_idx": 3,
+      "poster_sec": 0.55,
+      "panels": [
+        {
+          "path": "01_PRO6000_base_R3_taiko_25fps_12m11s.mp4",
+          "title": "1. Baseline 16-step (185fb57)",
+          "subtitle": "12m11s (44.3s/st) | 96.0 Wh | 1.00x"
+        },
+        {
+          "path": "P1_d24a32a_R3.mp4",
+          "title": "2. Upstream d175746 + 227G Cache (P1)",
+          "subtitle": "10m11s (36.9s/st) | 88.6 Wh | 1.20x"
+        },
+        {
+          "path": "04_PRO6000_P2_lossless_R3_taiko_25fps_9m30s.mp4",
+          "title": "3. + 12-LOC Non-Approx Pack (P2)",
+          "subtitle": "9m30s (34.1s/st) | 83.4 Wh | 1.28x (1.07x vs #2)"
+        },
+        {
+          "path": "05_PRO6000_P3_sage2pp_R3_taiko_25fps_8m04s.mp4",
+          "title": "4. + SageAttention 2++ (P3)",
+          "subtitle": "8m04s (28.8s/st) | 68.9 Wh | 1.51x (SSIM 0.930 vs #1)"
+        }
+      ]
+    },
+    {
+      "output": "cmp_02_PRO6000_25fps_whale_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 366,
+      "header_h": 64,
+      "title_size": 21,
+      "sub_size": 15,
+      "fps": "25",
+      "audio_idx": 2,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "03_PRO6000_base_R8_water_whale_25fps_12m16s.mp4",
+          "title": "1. Baseline 16-step 25fps (185fb57)",
+          "subtitle": "12m16s (44.5s/st) | 96.2 Wh | 1.00x"
+        },
+        {
+          "path": "06_PRO6000_P2_lossless_R8_whale_25fps_9m32s.mp4",
+          "title": "2. d175746 + 12-LOC Non-Approx 25fps (P2)",
+          "subtitle": "9m32s (34.3s/st) | 83.8 Wh | 1.28x"
+        },
+        {
+          "path": "07_PRO6000_P3_sage2pp_R8_whale_25fps_8m06s.mp4",
+          "title": "3. + SageAttention 2++ 25fps (P3)",
+          "subtitle": "8m06s (29.0s/st) | 69.0 Wh | 1.51x (SSIM 0.870 vs #2)"
+        },
+        {
+          "path": "16_PRO6000_P4_AB2_12st_R8_whale_480p_3m00s_warm.mp4",
+          "title": "4. 480p 12-step Damped AB2 + Sage2++",
+          "subtitle": "4m19s cold (~3m01s warm est.) | 13.6s/st"
+        }
+      ]
+    },
+    {
+      "output": "cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 366,
+      "header_h": 64,
+      "title_size": 21,
+      "sub_size": 15,
+      "fps": "25",
+      "audio_idx": 1,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "13_PRO6000_T6_sage2pp_16st_jumprope_25fps_8m02s.mp4",
+          "title": "1. 16-step Euler + Sage2++ (T6)",
+          "subtitle": "8m02s (28.9s/st) | 68.5 Wh* | Ref"
+        },
+        {
+          "path": "14_PRO6000_T7_AB2_12st_jumprope_25fps_6m06s.mp4",
+          "title": "2. 12-step Damped AB2 + Sage2++",
+          "subtitle": "6m06s (DiT 5m47s) | 51.5 Wh* | 1.32x vs #1 (0.904, 23.6dB)"
+        },
+        {
+          "path": "15_PRO6000_T8_Euler_12st_jumprope_25fps_6m06s.mp4",
+          "title": "3. 12-step Plain Euler + Sage2++",
+          "subtitle": "6m06s (DiT 5m47s) | 51.5 Wh* | 1.32x vs #1 (0.902, 23.3dB)"
+        }
+      ],
+      "zoom_split": {
+        "left_idx": 1,
+        "right_idx": 2,
+        "zoom": 2.3,
+        "y_center": 0.34,
+        "title": "4. 2.3x Face Zoom: AB2 (Left) vs Euler (Right)",
+        "subtitle": "25fps single-seed sharpness check (seed=42; 2.00x vs stock R3)"
+      }
+    },
+    {
+      "output": "cmp_04_PRO6000_480p_jumprope_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 21,
+      "sub_size": 15,
+      "fps": "25/2",
+      "audio_idx": 2,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "09_PRO6000_T1_lossless_16st_jumprope_480p_4m14s_warm.mp4",
+          "title": "1. 16-step Non-Approx 12-LOC (T1)",
+          "subtitle": "5m32s cold (33.8 Wh*) | 14.66s/st warm | Ref"
+        },
+        {
+          "path": "10_PRO6000_T2_sage2pp_16st_jumprope_480p_3m56s.mp4",
+          "title": "2. 16-step + SageAttention 2++ (T2)",
+          "subtitle": "3m56s warm (28.6 Wh*) | 13.60s/st | SSIM 0.907"
+        },
+        {
+          "path": "11_PRO6000_T3_AB2_12st_jumprope_480p_3m01s.mp4",
+          "title": "3. 12-step Damped AB2 + Sage2++",
+          "subtitle": "3m01s warm (21.5 Wh*) | 13.61s/st | SSIM 0.884 (22.0dB)"
+        },
+        {
+          "path": "12_PRO6000_T4_Euler_12st_jumprope_480p_3m01s.mp4",
+          "title": "4. 12-step Plain Euler + Sage2++",
+          "subtitle": "3m01s warm (21.5 Wh*) | 13.60s/st | SSIM 0.890 (22.5dB)"
+        }
+      ]
+    },
+    {
+      "output": "cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "25/2",
+      "audio_idx": 3,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "09_PRO6000_T1_lossless_16st_jumprope_480p_4m14s_warm.mp4",
+          "title": "1. RTX PRO 6000 (96GB) 16st Non-Approx",
+          "subtitle": "5m32s cold (~4m14s warm) | 14.7s/st | BF16 txt"
+        },
+        {
+          "path": "19_RTX5070Ti_G3_T1_lossless_16st_jumprope_480p.mp4",
+          "title": "2. RTX 5070 Ti (16GB Win) 16st Non-Approx",
+          "subtitle": "16m31s cold (15m03s warm*) | 50.8s/st | SSIM 0.925 vs #1"
+        },
+        {
+          "path": "11_PRO6000_T3_AB2_12st_jumprope_480p_3m01s.mp4",
+          "title": "3. RTX PRO 6000 (96GB) 12st AB2+Sage2++",
+          "subtitle": "3m01s warm (DiT 2m43s) | 13.6s/st | 21.5 Wh*"
+        },
+        {
+          "path": "20_RTX5070Ti_G3_T3_AB2_12st_jumprope_480p.mp4",
+          "title": "4. RTX 5070 Ti (16GB Win) 12st AB2 SDPA",
+          "subtitle": "11m36s warm (13m04s cold*) | 50.9s/st | SSIM 0.920 vs #3"
+        }
+      ]
+    },
+    {
+      "output": "cmp_06_5070Ti_480p_jumprope_16vs12_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "25/2",
+      "audio_idx": 1,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "19_RTX5070Ti_G3_T1_lossless_16st_jumprope_480p.mp4",
+          "title": "1. 5070 Ti G3: 16-step Euler (Non-Approx)",
+          "subtitle": "16m31s cold (15m03s warm*) | 50.8s/st | 11.1G VRAM"
+        },
+        {
+          "path": "20_RTX5070Ti_G3_T3_AB2_12st_jumprope_480p.mp4",
+          "title": "2. 5070 Ti G3: 12-step Damped AB2",
+          "subtitle": "11m36s warm (DiT 10m16s) | 37.2 Wh | 0.882 vs #1"
+        },
+        {
+          "path": "21_RTX5070Ti_G3_T4_Euler_12st_jumprope_480p.mp4",
+          "title": "3. 5070 Ti G3: 12-step Plain Euler",
+          "subtitle": "11m34s warm (DiT 10m14s) | 37.2 Wh | 0.889 vs #1"
+        }
+      ],
+      "zoom_split": {
+        "left_idx": 1,
+        "right_idx": 2,
+        "zoom": 2.3,
+        "y_center": 0.34,
+        "title": "4. 2.3x Face Zoom: AB2 (Left) vs Euler (Right)",
+        "subtitle": "Physical RTX 5070 Ti 16GB Win11 (480p, seed=42)"
+      }
+    },
+    {
+      "output": "cmp_07_5070Ti_whale_progression_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "25/2",
+      "audio_idx": 2,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "17_RTX5070Ti_Phase2_16st_R8_whale_480p_33m29s.mp4",
+          "title": "1. 5070 Ti Phase 2: 16st C:-only (v2)",
+          "subtitle": "33m29s cold | 116.6s/st | 63.0 Wh | 11.1G VRAM"
+        },
+        {
+          "path": "18_RTX5070Ti_Phase3_16st_R8_whale_480p_22m02s.mp4",
+          "title": "2. 5070 Ti Phase 3: 16st Dual-SSD (v3)",
+          "subtitle": "22m02s cold | 71.5s/st | 10.9G VRAM | 0.843 vs #1"
+        },
+        {
+          "path": "22_RTX5070Ti_G3_R8_AB2_12st_whale_480p.mp4",
+          "title": "3. 5070 Ti Phase 4 G3: 12st AB2 (v4+Ovl)",
+          "subtitle": "11m35s warm* (10m42s warm txt) | 50.9s/st | 36.8 Wh"
+        },
+        {
+          "path": "16_PRO6000_P4_AB2_12st_R8_whale_480p_3m00s_warm.mp4",
+          "title": "4. RTX PRO 6000 (96GB) 12st AB2 Ref",
+          "subtitle": "4m19s cold (~3m01s warm*) | 13.6s/st | BF16+Sage2++"
+        }
+      ]
+    },
+    {
+      "output": "cmp_08_PRO6000_vs_5070Ti_whale_480p_vstack.mp4",
+      "layout": "vstack",
+      "cell_w": 848,
+      "cell_h": 480,
+      "header_h": 64,
+      "title_size": 21,
+      "sub_size": 15,
+      "fps": "25/2",
+      "audio_idx": 1,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "16_PRO6000_P4_AB2_12st_R8_whale_480p_3m00s_warm.mp4",
+          "title": "1. RTX PRO 6000 (96GB Linux) 12-step AB2 + Sage2++",
+          "subtitle": "848x480 12.5fps | 4m19s cold (~3m01s warm*) | 13.6s/st | BF16 txt"
+        },
+        {
+          "path": "22_RTX5070Ti_G3_R8_AB2_12st_whale_480p.mp4",
+          "title": "2. Physical RTX 5070 Ti (16GB Win11) 12-step AB2 (G3)",
+          "subtitle": "848x480 12.5fps | 11m35s warm* (10m42s warm txt) | 50.9s/st | Q4 txt"
+        }
+      ]
+    }
+  ]
+}

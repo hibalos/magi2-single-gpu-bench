@@ -1,0 +1,5 @@
+# Tested Windows 11 16GB (sm_120) environment
+# Tested with Python 3.13.14 (with official dev headers include/Python.h + libs/python313.lib),
+# PyTorch 2.13.0+cu130, CUDA 13.0, cuDNN 9.20.0, triton-windows==3.8.0.post28
+-r requirements.txt
+# Optional: zstandard (not required if Git for Windows libzstd.dll is present)

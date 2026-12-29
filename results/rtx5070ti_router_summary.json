@@ -1,0 +1,44 @@
+{
+  "total_groups": 1728,
+  "modalities": {
+    "audio": {
+      "groups": 576,
+      "tokens": 224,
+      "total_experts": 4096,
+      "active_experts_min": 596,
+      "active_experts_p25": 808,
+      "active_experts_median": 956.0,
+      "active_experts_max": 1850,
+      "active_experts_median_pct": 23.34,
+      "experts_to_90_mean_median": 13.12,
+      "experts_to_99_mean_median": 35.62,
+      "top8_mean_share_median": 0.8119
+    },
+    "text": {
+      "groups": 576,
+      "tokens": 294,
+      "total_experts": 4096,
+      "active_experts_min": 1566,
+      "active_experts_p25": 2071,
+      "active_experts_median": 2410.0,
+      "active_experts_max": 3065,
+      "active_experts_median_pct": 58.84,
+      "experts_to_90_mean_median": 63.0,
+      "experts_to_99_mean_median": 123.38,
+      "top8_mean_share_median": 0.4258
+    },
+    "video": {
+      "groups": 576,
+      "tokens": 27030,
+      "total_experts": 4096,
+      "active_experts_min": 2272,
+      "active_experts_p25": 3964,
+      "active_experts_median": 4029.0,
+      "active_experts_max": 4096,
+      "active_experts_median_pct": 98.36,
+      "experts_to_90_mean_median": 117.41,
+      "experts_to_99_mean_median": 198.31,
+      "top8_mean_share_median": 0.2512
+    }
+  }
+}

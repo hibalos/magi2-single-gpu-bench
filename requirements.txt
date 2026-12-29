@@ -1,0 +1,12 @@
+# Common benchmark & ComfyUI-MAGI2Wrapper dependencies
+# Install CUDA 13.0 PyTorch separately (see requirements-linux.txt / requirements-windows.txt)
+safetensors>=0.5
+pydantic>=2.8
+einops>=0.8
+numpy>=1.26,<3
+Pillow>=10.0
+transformers==5.17.0
+Jinja2>=3.1
+psutil>=5.9
+huggingface_hub>=1.0
+gguf>=0.19.0,<0.20

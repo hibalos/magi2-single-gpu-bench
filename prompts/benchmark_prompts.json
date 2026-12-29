@@ -1,0 +1,28 @@
+{
+  "license_notice": "Prompts and seeds used to benchmark Sand AI MAGI-2. For model and output terms, see https://github.com/SandAI-org/MAGI-2/blob/main/LICENSE",
+  "presets": {
+    "taiko": {
+      "title": "Taiko Two-Hit Water Splash (Audio-Visual Sync Test)",
+      "default_seed_480p": 1001,
+      "default_seed_25fps": 2026,
+      "prompt": "One continuous side-on shot, locked camera. A drummer in an indigo happi stands beside a huge taiko in a dark wooden hall, the taut water-covered drumhead edge and thick wooden stick tip clearly visible in hard backlight. They raise one stick and strike once; a crown of sparkling droplets jumps off the drum skin. They hold still while the droplets fall and the sound decays, then strike a second time, harder. Two deep, separate drum hits with sharp attacks and long hall reverberation, plus pattering water droplets. The soundscape is only drum and water."
+    },
+    "ink_crane": {
+      "title": "Sumi-e Ink Crane Brush-Wipe to Photorealistic Lake",
+      "default_seed_25fps": 4026,
+      "prompt": "One continuous shot beginning as a traditional black-and-white Japanese sumi-e ink painting of a crane standing in misty shallows on textured rice paper. A broad wet calligraphy brushstroke sweeps smoothly across the frame from left to right; as the ink edge passes over the crane, the painted bird seamlessly transforms along the exact same silhouette into a photorealistic white red-crowned crane standing in a misty dawn lake, spreading its wings and shaking sparkling water droplets into the air. Soft brush friction on paper seamlessly transitions into crisp wingbeats, gentle water splashes, and distant morning wind. The soundscape is only brush, wings, water, and wind."
+    },
+    "anime_water_whale": {
+      "title": "Theatrical 2D Cel Anime Water Whale Summon (High-Motion Fluid Test)",
+      "default_seed_480p": 7026,
+      "default_seed_25fps": 7026,
+      "prompt": "One continuous wide shot in breathtaking theatrical Japanese 2D cel anime style, with crisp hand-drawn linework, clean cel shading, luminous sunlight reflections, and fluid sakuga water animation. Towering white summer clouds rise in a dazzling cobalt sky above a shallow, mirror-like sunlit sea. A young woman in a white summer dress, small in the lower foreground, takes two fast running strides across the ankle-deep water, bright splashes bursting from each step. She plants one foot in a single powerful stomp, and a glittering circular crown of water bursts outward from the impact. Directly beyond her, the sea instantly swells and erupts into a colossal humpback whale made entirely of translucent, sparkling seawater, with clear sweeping fins and broad tail flukes. It soars in one smooth, high arc across the sky, sunlight glowing through its body, then plunges into the sea in the distance, throwing up a towering sunlit curtain of white spray. She stands still, gazing up in awe as the gust blows her hair and dress back. The camera tracks low beside her as she runs, then tilts smoothly upward to follow the whale's leap, keeping her in frame. Quick running splashes, one sharp heavy stomp, a deep resonant ocean surge as the whale rises, then a thunderous splashdown, cascading spray, and rushing wind. The soundscape is only water and wind."
+    },
+    "jumprope_jp": {
+      "title": "Unified Cross-GPU Subject: Waist-Up Jump Rope (Photorealistic Human + Fine Rope Motion)",
+      "default_seed_480p": 42,
+      "default_seed_25fps": 42,
+      "prompt": "One continuous medium close-up shot framed strictly from the waist up, showing only her upper body, solo subject centered in frame. A young Japanese woman in her early twenties with delicate fair skin, bright dark-brown almond eyes, a tiny faint beauty mark on her right cheek, soft natural pink lips, a bright cheerful smile, and warm dark-brown shoulder-length layered bob hair framing her face with light wispy see-through bangs. She has a slender build with a naturally full, well-proportioned D-cup bust and wears a fitted navy-and-white athletic jersey that softly contours her chest and upper body. She is happily jumping rope in place with light, rhythmic vertical bounces, her hands smoothly turning the jump rope handles at her sides as the thin rope arcs cleanly past frame, with natural realistic fabric, hair, and body movement on each bounce. Soft diffused indoor gym lighting, clean softly blurred warm beige gym wall background with shallow depth of field, locked-off tripod camera, crisp fast shutter speed, sharp focus on her face and upper body. Clear natural audio of light rhythmic jump rope swishes, soft sneakers hopping on the wooden gym floor, gentle breathing, and cheerful light laughter. The soundscape is only the jump rope, sneakers, breathing, and light laughter; no music, no captions."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Tested Linux 96GB (sm_120) environment
+# Install CUDA 13.0 PyTorch first:
+#   pip install torch==2.11.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+-r requirements.txt
+# Optional: SageAttention 2++ (build from source for sm_120; see docs/LINUX_96GB_GUIDE.md)

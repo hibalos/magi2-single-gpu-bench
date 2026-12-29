@@ -1,0 +1,128 @@
+{
+  "note": "Primary NVMe & secondary USB SSD sustained read probe with FILE_FLAG_NO_BUFFERING|OVERLAPPED",
+  "results": [
+    {
+      "name": "P1_v2_interleaved_4tx4M",
+      "threads": 4,
+      "piece_MiB": 4.0,
+      "seconds": 16.008,
+      "ops": 15113,
+      "app_GB": 63.389,
+      "phys_GB": 63.45,
+      "app_GBps": 3.96,
+      "phys_GBps": 3.964,
+      "timeline_2s_phys_GBps": [
+        3.971,
+        3.917,
+        3.956,
+        3.938,
+        3.961,
+        3.982,
+        3.984,
+        4.0
+      ]
+    },
+    {
+      "name": "P2a_F3_order_6t",
+      "threads": 6,
+      "piece_MiB": 5.33,
+      "seconds": 16.003,
+      "batches": 1570,
+      "ops": 15700,
+      "app_GB": 59.266,
+      "phys_GB": 59.343,
+      "app_GBps": 3.703,
+      "phys_GBps": 3.708,
+      "timeline_2s_phys_GBps": [
+        3.69,
+        3.705,
+        3.674,
+        3.717,
+        3.751,
+        3.763,
+        3.707
+      ]
+    },
+    {
+      "name": "P2b_F3_order_2t",
+      "threads": 2,
+      "piece_MiB": 16.0,
+      "seconds": 16.004,
+      "batches": 1536,
+      "ops": 6144,
+      "app_GB": 57.982,
+      "phys_GB": 58.007,
+      "app_GBps": 3.623,
+      "phys_GBps": 3.625,
+      "timeline_2s_phys_GBps": [
+        3.602,
+        3.617,
+        3.69,
+        3.63,
+        3.573,
+        3.57,
+        3.619
+      ]
+    },
+    {
+      "name": "P3_monotonic_Wgu_2tx16M",
+      "threads": 2,
+      "piece_MiB": 16.0,
+      "seconds": 16.007,
+      "ops": 3690,
+      "app_GB": 61.908,
+      "phys_GB": 61.923,
+      "app_GBps": 3.868,
+      "phys_GBps": 3.869,
+      "timeline_2s_phys_GBps": [
+        3.88,
+        3.854,
+        3.839,
+        3.875,
+        3.883,
+        3.876,
+        3.88,
+        3.863
+      ]
+    },
+    {
+      "name": "P4_monotonic_Wgu_6tx8M",
+      "threads": 6,
+      "piece_MiB": 8.0,
+      "seconds": 16.015,
+      "ops": 7572,
+      "app_GB": 63.519,
+      "phys_GB": 63.55,
+      "app_GBps": 3.966,
+      "phys_GBps": 3.968,
+      "timeline_2s_phys_GBps": [
+        4.17,
+        4.004,
+        3.962,
+        3.95,
+        3.953,
+        3.953,
+        3.786,
+        3.968
+      ]
+    },
+    {
+      "name": "D_sidecar_seq_2tx4M",
+      "threads": 2,
+      "piece_MiB": 4.0,
+      "seconds": 10.007,
+      "ops": 1953,
+      "app_GB": 8.191,
+      "phys_GB": 8.191,
+      "app_GBps": 0.819,
+      "phys_GBps": 0.819,
+      "timeline_2s_phys_GBps": [
+        0.0,
+        1.021,
+        1.023,
+        1.023,
+        1.025
+      ]
+    }
+  ]
+}
