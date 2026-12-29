@@ -1,3 +1,7 @@
+# Adapted from Sand AI MAGI-2 / mesmerlord/ComfyUI-MAGI2Wrapper (`backend/grouped.py`, `backend/weights.py`).
+# Modified 2026: added v4 streaming/compute hooks and PCIe attention-overlap staging on top of v1-v3.
+# Governed by MAGI Model Community License v1.0 (see THIRD_PARTY_LICENSES/ and NOTICE).
+
 """Phase 3B lossless Windows MAGI-2 streaming & compute patch (v4) for d24a32a.
 
     import magi2_win_io_v4 as io

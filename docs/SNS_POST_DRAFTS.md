@@ -7,19 +7,16 @@
 
 ---
 
-## X 添付推奨 4 動画（すべて 2×2 `AR 1.49–1.50`・文字切れゼロ目視確認済・44.1 kHz 音つき）
+## X 添付推奨 2 動画（2枚並びカード最適化・2×2 `AR 1.49–1.50`・44.1 kHz 音つき）
 
-1. **左上（アイキャッチ）**：`comparisons/cmp_02_PRO6000_25fps_whale_2x2.mp4`
+X では 4 枚より **2 枚横並び**の方が 1 つひとつのパネルが大きく見やすくなります。アニメ＋実写で被らず、96GB と 16GB の両輪を 2 本で完結できる組み合わせです：
+
+1. **左（1本目・アイキャッチ＆25fps進化）**：`comparisons/cmp_02_PRO6000_25fps_whale_2x2.mp4`
    - PRO 6000 水のクジラ 25fps（`12m16s → 9m32s → 8m06s`）＋ 480p 12-step（`4m19s cold / ~3m01s warm*`）
-2. **右上（96GB vs 16GB 実機直接比較）**：`comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4`
-   - RTX PRO 6000 (96GB Linux) vs 物理 RTX 5070 Ti (16GB Win11) を同一プロンプト・同一シードで直接比較（**16-step `SSIM 0.925` / 12-step AB2 `SSIM 0.920, 25.81 dB`**！）
-3. **左下（25fps 12-step 画質証明＋2.3 倍顔拡大）**：`comparisons/cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4`
-   - 25fps `8m02s → 6m06s`（16-step / 12-step AB2 / 12-step Euler ＋ **右下 2.3 倍顔拡大 AB2 vs Euler**）
-4. **右下（5070 Ti 進化または和太鼓 4 段階）**：
-   - **16GB 民生機推しなら**：`comparisons/cmp_07_5070Ti_whale_progression_2x2.mp4`（5070 Ti `33m29s → 22m02s → 11m35s warm*` ＋ PRO 6000 参照）
-   - **音同期・和太鼓推しなら**：`comparisons/cmp_01_PRO6000_25fps_taiko_2x2.mp4`（和太鼓 25fps P0 `12m11s` → P1 `10m11s` → P2 `9m30s` → P3 `8m04s`）
+2. **右（2本目・96GB vs 16GB 実機直接比較）**：`comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4`
+   - RTX PRO 6000 (96GB Linux) vs 物理 RTX 5070 Ti (16GB Win11) を同一プロンプト・同一シードで直接比較（**16-step `SSIM 0.925` / 12-step AB2 `SSIM 0.920, 25.81 dB`**）
 
-*(追加アーカイブ：`cmp_04` PRO 6000 480p、`cmp_06` 5070 Ti 16vs12＋2.3倍顔拡大、`cmp_08` 848×1088 縦積スマホ向けクジラ比較も `comparisons/` に同梱)*
+*(差し替え・リプツリー追加候補：`cmp_03` 25fps 6m06s＋2.3倍顔拡大、`cmp_07` 5070 Ti 33m→11m進化、`cmp_01` 和太鼓4段階、`cmp_06` 5070 Ti 16vs12＋顔拡大)*
 
 ---
 
@@ -31,7 +28,8 @@
 ・物理RTX 5070 Ti (16GB/Win)：480pフル完走 11分36秒（50.8秒/step・VRAM 11.1GB）
 比較動画＋再現パッチをGitHub公開👇
 
-※ 添付の比較動画は並べて見やすくするためリサイズ再エンコードしています。各単体出力はすべてフレーム補間（RIFE）・アップスケール・後付け音なしの生出力（5.20秒・44.1kHzステレオ音つき・MAGI-2-INT4-ConvRot使用）です。
+※ 添付動画①：RTX PRO 6000 25fps「水のクジラ」短縮比較（12分16秒→8分06秒＋480p 12-step）／添付動画②：「縄跳び」96GB PRO 6000 vs 物理16GB RTX 5070 Ti 直接比較（残りの和太鼓・2.3倍顔拡大比較等はGitHubに同梱）。
+※ 比較動画は並べて見やすくするためリサイズ再エンコードしています。各単体出力はすべてフレーム補間（RIFE）・アップスケール・後付け音なしの生出力（5.20秒・44.1kHzステレオ音つき・MAGI-2-INT4-ConvRot使用）です。
 
 ■ ① RTX PRO 6000（96GB・Linux）の段階別実測（896×512 / ネイティブ25fps / Warm）
 ・最適化前（素 `185fb57` 16-step）：12分11秒〜12分16秒（96.0 Wh）
@@ -66,5 +64,38 @@
 https://github.com/SandAI-org/MAGI-2/blob/main/LICENSE
 
 再現パッチ・手順書・全実測データ（GitHub）：
+https://github.com/hibalos/magi2-single-gpu-bench
+```
+
+---
+
+## `v1.1.0` 続報ポスト案（物理 RTX 5070 Ti 16GB：10-step `p=1.25` 9分台 ＋ MAGI-2 6st→MiniMax H3 `544p/24fps` 7分44秒）
+
+### 添付推奨 2 動画（`2×2`, `AR=1.50`, 44.1 kHz 音つき）
+1. **左（MAGI-2 単体ブレイクスルー）**：`comparisons/cmp_10_5070Ti_side_jumprope_16vs10_zoom_2x2.mp4`
+   - 物理 5070 Ti で 16-step（`14m12s`）vs 10-step 再配分 `p=1.25`（`9m15s` / DiT `8m12s` / SSIM `0.9231`・`24.66 dB`）＋ 2.2 倍横顔拡大比較
+2. **右（2 段階ハイブリッド）**：`comparisons/cmp_12_5070Ti_FEM_H1Solo_vs_MAGI2_vs_Hybrids_2x2.mp4`
+   - MiniMax H3 単体（`2m31s`）vs MAGI-2 10-step（`9m28s`）vs 6st→H3 経路B（`8m30s`）vs **6st→H3 経路A Canvas V2V（`7m44s` H3 プロンプトキャッシュヒット時・`960×544/24fps`・MAGI-2 44.1kHz 音声・`21.9 Wh`）**
+
+### 投稿テキスト（インパクト重視・短尺版）
+```text
+物理RTX 5070 Ti (16GB/Win) の 482B『MAGI-2』をさらに詰め切った🔥
+
+① MAGI-2単体 (v4 K=48＋GGUF連続プリロード＋10-step終盤重視 p=1.25)：
+　→ 16-step 14m12s → 9m15s (DiT 8m12s / 48.9s/st / 1.60x DiT)
+　しかも 12-step均等より +1.01 dB 高画質 (SSIM 0.9231)
+　※ v5ランタイム(別FEMプロンプト)は中央値48.3s/st(単一最小48.0s)・10-step 9m28s
+
+② MAGI-2 6-step → MiniMax H3 (Canvas V2V) 2段階ハイブリッド：
+　→ ステージ合算 7m44s (H3プロンプトキャッシュヒット時) / 21.9 Wh で
+　960×544 / 24fps＋MAGI-2 44.1kHz音声！(544p Lanczos基準比 SSIM 0.960)
+
+※ H3未キャッシュ時はテキスト処理 +22〜78s 見込み（合算 ~8m06s〜9m02s）。比較動画は並べて見やすくするためリサイズ再エンコード済。
+※ 各モデル・ランタイムの利用条件は必ず公式ライセンスをご確認ください：
+MAGI-2: https://github.com/SandAI-org/MAGI-2/blob/main/LICENSE
+MiniMax-H3: https://huggingface.co/MiniMaxAI/MiniMax-H3
+tela: https://github.com/sfumato-ai/tela
+
+v1.1.0 パッチ・全実測JSON・比較動画12本（GitHub）：
 https://github.com/hibalos/magi2-single-gpu-bench
 ```

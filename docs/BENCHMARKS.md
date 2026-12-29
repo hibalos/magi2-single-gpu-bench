@@ -136,3 +136,74 @@ All 4 full clips ran consecutively inside ONE warm `WeightSession` (`2,881.06s` 
 | **5070 Ti `T1` (16st) vs PRO 6000 `T1` (16st)** | **16GB Win (`Q4_K_M`) vs 96GB Linux (`BF16`)** | **`0.925`** | **`23.69 dB`** | **Higher than same-GPU `R1 vs R2` CUDA non-determinism (`0.898`)** (`cmp_05`) |
 | **5070 Ti `T3` (12st AB2) vs PRO 6000 `T3` (12st AB2)** | **16GB Win (`Q4_K_M`+SDPA) vs 96GB Linux (`BF16`+Sage2++)** | **`0.920`** | **`25.81 dB`** | Near-identical subject identity, lighting, and motion (`cmp_05`) |
 | **5070 Ti `R8` (12st AB2) vs PRO 6000 `R8` (12st AB2)** | **16GB Win (`Q4_K_M`+SDPA) vs 96GB Linux (`BF16`+Sage2++)** | `0.760` | `19.11 dB` | Dynamic anime splashes diverge in exact spray shape; composition matched (`cmp_08`) |
+
+---
+
+## 5. Physical RTX 5070 Ti Stage 1 & 2 — Sequential GGUF Preload, Dynamic `K`-Sweep & 10-Step Paired-`u` (`p=1.25`) Solver Matrix
+
+All Stage 1 and Stage 2 runs executed inside ONE persistent warm `WeightSession` (`3,003.78s` total wall time, `magi2_win_io_v4.py`, `ram_gib=32`, `vram_gib=5.25` → `36.97 GiB` cached weights, `0` cache evictions, `0` OOM, `0` I/O errors, `0` sidecar misses) on the side-profile waist-up jump-rope preset (`jumprope_side_jp`, `seed=42`, `848×480 / 12.5fps`, 65 frames, 5.20s, native 44.1 kHz stereo audio). Sanitized raw JSON telemetry: [`results/rtx5070ti_stage12_summary.json`](../results/rtx5070ti_stage12_summary.json).
+
+### 5A. Stage 1.1 — Sequential 16 MiB GGUF Preload (`Qwen3.5-27B-Q4_K_M.gguf`, 16.74 GB on Secondary SSD)
+
+| Measurement | Preload (`D:` Seq) | `encode_text` | **Total Cold Text** | `D:` Read During `encode_text` | Peak NVML VRAM | Energy |
+|---|---:|---:|---:|---:|---:|---:|
+| **Phase 4 Baseline** (`mmap` cold, no preload) | — | `75.49s` | `75.49s` | ~16.74 GB (random page faults) | — | `0.62 Wh` |
+| **Stage 1.1** (16 MiB sequential preload, `jumprope_side_jp`, `[277, 5120]`) | `18.38s` (`0.91 GB/s`) | `40.09s` | **`58.47s`** (`-17.0s`) | `0.013 GB` (OS cache hit) | `1.64 GiB` | `0.40 Wh` |
+| **Stage 3A** (`v5.preload_file_sequential`, `jumprope_side_fem_jp`, `[444, 5120]`) | `18.62s` (`0.90 GB/s`) | `35.43s` | **`54.06s`** (`-21.4s`) | OS cache hit | `1.67 GiB` | `0.36 Wh` |
+
+### 5B. Stage 1.2 — Warm Dynamic PCIe Ring `K`-Sweep (`attn_overlap_batches`, 2-Step Warm Probes after `141.21s` Cold Warmup)
+
+| `K` (`attn_overlap_batches`) | Step 1 | **Step 2** | Step-2 `wait_s` | Direct Misses (S2) | Peak NVML VRAM | WDDM Shared | Min Free RAM | Pages Out/s | Selection |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `28` | `54.43s` | `50.88s` | `0.000s` | `0.168 GB` (12) | `10.903 GiB` | `210 MiB` | `11.05 GiB` | `0.0` | Safe baseline |
+| `40` | `51.87s` | `50.85s` | `0.000s` | `0.537 GB` (40) | `11.538 GiB` | `210 MiB` | `10.97 GiB` | `0.0` | Safe |
+| **`48`** | **`50.44s`** | **`48.86s`** | `4.509s` | `0.537 GB` (40) | **`11.929 GiB`** | `210 MiB` | `11.07 GiB` | **`0.0`** | **Auto-selected (`K* = 48`)** |
+| `56` | `50.55s` | `48.99s` | `7.057s` | `0.738 GB` (56) | `12.319 GiB` | `210 MiB` | `11.08 GiB` | `0.0` | Safe (disk wait rises) |
+
+### 5C. Stage 2 — 4-Way Side-Profile Jump Rope Solver & Paired-`u` Schedule Matrix (`magi2_win_io_v4.py`, `K* = 48`, Warm Session, `seed=42`)
+
+All 4 runs used `magi2_win_io_v4.py` (`K* = 48`) and `u_i = (1 - i / N) ** u_power` paired identically across video (`shift=7.0`) and audio (`shift=3.0`) with `lower_order_final=True`. `E2E Warm` adds the full `58.47s` cold preloaded text encode (`enc_only` without the `18.38s` preload is `18.38s` shorter).
+
+| Arm | Steps / `u_power` / Video+Audio Solver | Step 1 | Step 2+ Med [min–max] | **DiT Total** | **E2E Warm (incl. `58.5s` txt)** | Speedup vs `S1` (DiT / E2E) | Peak NVML VRAM | Min Free RAM | Denoise Peak Pages/s | Steady GPU% / W | E2E Energy | FFmpeg `All` SSIM / PSNR vs `S1` (`n=1`) | Audio (LUFS / dBTP) |
+|---|---|---:|---|---:|---:|---|---:|---:|---:|---|---:|---|---|
+| **`S1`** | `16` / `1.00` / Euler + Euler (Ref) | `50.67s` | `49.01s` [`48.90–49.29`] | `13m07s` (`786.8s`) | `14m12s` (`851.8s`) | `1.00×` / `1.00×` | `11.93 GiB` | `10.90 GiB` | `0.0` | `97.3% / 220.7W` | `48.74 Wh` | Reference | `-28.4 / -10.3` |
+| **`S2`** | `12` / `1.00` / AB2(`0.30`) + AB2(`1.20`) | `50.50s` | `48.98s` [`48.87–49.11`] | `9m50s` (`590.1s`) | `10m53s` (`652.9s`) | `1.33×` / `1.30×` | `11.93 GiB` | `11.02 GiB` | `0.0` | `97.4% / 221.1W` | `36.73 Wh` | `0.9205` / `23.65 dB` | `-25.9 / -8.4` |
+| **`S3`** | `10` / **`1.25`** / AB2(`0.30`) + AB2(`1.20`) | `50.61s` | `48.95s` [`48.82–49.13`] | **`8m12s`** (`492.1s`) | **`9m15s`** (`554.8s`) | **`1.60×` / `1.54×`** | `11.93 GiB` | `10.88 GiB` | `0.0` | `97.5% / 221.1W` | **`30.70 Wh`** | `0.9228` / `24.64 dB` | `-25.5 / -6.6` |
+| **`S4` 🏆** | **`10` / `1.25` / Euler Video + AB2 Audio (`1.20`)** | `50.50s` | **`48.94s`** [`48.89–49.14`] | **`8m12s`** (`492.1s`) | **`9m15s`** (`554.9s`) | **`1.60×` / `1.54×`** | `11.93 GiB` | `10.98 GiB` | `4,674.4`\* | `97.4% / 221.9W` | **`30.81 Wh`** | **`0.9231` / `24.66 dB`** (`+1.01 dB` vs 12st `S2`!) | `-25.5 / -5.8` |
+
+*\* `S1`, `S2`, and `S3` recorded `0.0` pages/s across all denoising steps; `S4` recorded a peak of `4,674.4` pages/s during denoising while `min_free_ram` remained `10.98 GiB` (`0` OOM, `0` I/O errors; summary JSON logs peak rate, not spike count).*
+- **Key Stage 2 finding (`v4 K=48`)**: Tail-heavy paired-`u` warping (`p=1.25`) at **10 steps (`S4`)** beat uniform **12 steps (`S2`)** by **`+1.01 dB` PSNR (`24.66` vs `23.65 dB`) and `+0.0026` SSIM** while saving **`1m38s`** and **`5.9 Wh`** (`cmp_09`, `cmp_10`).
+
+---
+
+## 6. Physical RTX 5070 Ti Stage 3 — `magi2_win_io_v5.py` Runtime A/B, FEM Physics Prompt & MAGI-2 6-Step → MiniMax H3 Hybrid
+
+Sanitized raw JSON telemetry: [`results/rtx5070ti_stage3_summary.json`](../results/rtx5070ti_stage3_summary.json). Subject: `jumprope_side_fem_jp` (`seed=42`, different prompt from Stage 2's `jumprope_side_jp`, with visual motion cues adapted from the public 2026-12-29 FEM reduced-order fitting short report).
+*(Hash note: `results/rtx5070ti_stage3_summary.json` records `v5_len=28595` / `v5_sha256=193ba0fd...` from the tested file before prepending the 311-byte 4-line license attribution header in `patches/magi2_win_io_v5.py`; the code body is byte-identical.)*
+
+### 6A. Stage 3A — `magi2_win_io_v5.py` Warm A/B & FEM Renders (`848×480 / 12.5fps`, `0` OOM / `0` Errors / `0` Direct Misses / `0.0` Pages/s)
+
+| Trial / Run | `v5` Config (`cross / attn`) | Steps / Solver | Step 1 | Step 2+ Med [min–max] | DiT Total | E2E Warm (incl. `54.1s` txt) | Peak NVML VRAM | `C:` / `D:` GB/s | `wait_s` / Direct GB | Energy (E2E) | Quality / Notes |
+|---|---|---|---:|---|---:|---:|---:|---|---:|---:|---|
+| `V5_0_48` (2st probe) | `0 / 48` (cross-layer off) | 2 Euler | `51.16s` | `48.18s` (S2) | — | — | `11.83 GiB` | `3.18 / 0.84` | `4.39s` / `0.000` | — | `prestage_used=1,728` (S2); 2-step sum `99.3s` |
+| `V5_28_48` (2st probe) | `28 / 48` | 2 Euler | `55.56s` | `49.21s` (S2) | — | — | `11.83 GiB` | `3.11 / 0.82` | `0.000s` / `0.000` | — | `cross=980, attn=748` (S2) |
+| **`V5_28_56` (2st probe)** | **`28 / 56`** | 2 Euler | `54.14s` | **`48.17s`** (S2) | — | — | `12.22 GiB` | `3.18 / 0.84` | `2.18s` / `0.000` | — | Auto-selected on S2 (`-0.02s` vs `0/48`, within `n=1` noise; 2-step sum `102.3s`) |
+| **`F1` (10-step FEM)** | `28 / 56` | `10` `p=1.25` EulerVid+AB2Aud | `54.35s` | **`48.27s`** [**`48.00`**–`54.86`] | **`8m27s`** (`507.4s`) | **`9m28s`** (`568.2s`) | `12.23 GiB` | `3.03 / 0.80` | `54.10s` / `0.000` | `31.14 Wh` | `48.00s` single-step min (`48.27s` med); different prompt (no 16st ref); `-25.5 / -8.4` |
+| **`F2` (6-step Draft)** | `28 / 56` | `6` `p=1.00` Euler+Euler | `53.90s` | `55.35s`\* [`54.78–61.98`] | **`5m41s`**\* (`341.4s`) | **`6m40s`**\* (`399.8s`) | `12.22 GiB` | `2.71 / 0.72`\* | `132.05s` / `0.000` | **`19.38 Wh`** | **`F2 vs F1`: SSIM `0.9420` / PSNR `26.47 dB`** (`-30.0 / -8.9`) |
+
+*\* `v5` A/B & throughput note: On Step 2 alone, `v5` reached `48.17s` (`28/56`) vs `48.18s` (`0/48`, cross-layer off) — within `n=1` measurement noise (and `0/48` had a faster 2-step sum `99.3s` vs `102.3s`), so cross-layer prestaging's isolated gain over `v5 0/48` is not established on this setup. During the later steps of `F1` and `F2`, measured primary NVMe read throughput fell `3.18 → 3.03 → 2.71 GB/s`; drive temperature was not logged, so the cause is unconfirmed (thermal throttling or background OS/disk I/O are both possible; Stage 2 held `3.13 GB/s` steadily across 50 minutes).*
+
+<a id="6b-stage-3b"></a>
+### 6B. Stage 3B — MAGI-2 6-Step Draft → MiniMax H3 (`960×544 / 24fps / 124f / 5.167s`, `sfumato tela 0.6.1`, `seed=42`)
+
+Runtime: `tela 0.6.1` (`--vram-budget 14gb`, `minimax_h3_ref2va_pruned_int8_convrot` + `pika_h3_flex_ref2va_v1_bf16` 6-step LCM + `qwen3vl_32b_minimax_h3_nvfp4_awq`; video VAE encode `fp16`, decode `int8_convrot` `ViT3DDecoder` since stock `tela 0.6.1` lacks CrispVAE decoder). Before Stage 3B, `F2` (`848×480 / 12.5fps`) was resampled via FFmpeg Lanczos to `960×544 / 24fps / 124f` (`_f2_960x544_24fps_124f.mp4`) for H3 input and SSIM/PSNR structural fidelity evaluation.
+
+| Arm | Pipeline | H3 Wall (Load / Enc / DiT / VAE) | **Summed Stage Time (`F2` + H3)**† | H3 Prompt Cache | Peak NVML VRAM (`tela` Peak) | Summed Energy† | Audio Source (LUFS / dBTP) | FFmpeg `All` SSIM / PSNR vs `F2(544p Lanczos)` (`124f`) |
+|---|---|---|---:|---|---:|---:|---|---|
+| **`H1`** | MiniMax H3 Solo (`denoise=1.0`, no MAGI-2) | **`2m31s`** (`151.5s`; `0.94 / 79.06 / 24.82 / 9.79s`) | `2m31s` (H3 only) | `miss` (cold disk `78.4s`) | `13.02 GiB` (`13.74 GiB`) | `2.89 Wh` | H3 32 kHz (`-25.0 / -1.2`) | `0.8249` / `17.62 dB` (independent motion) |
+| **`H2`** | MAGI-2 6st (`F2`) → H3 **Path B Guide Video** (`--guide`, `denoise=1.0`) | **`1m50s`** (`110.0s`; `1.10 / 27.36 / 41.52 / 7.59s`) | **`8m30s`** (`509.8s`) | `miss` (warm OS; `guide=5.5s`) | `13.00 GiB` (`13.68 GiB`) | `24.00 Wh` (`19.38 + 4.62`) | H3 32 kHz (`-38.2 / -11.4`) | `0.9225` / `25.40 dB` |
+| **`H3` 🏆** | **MAGI-2 6st (`F2`) → H3 Path A Canvas V2V** (`--canvas`, `--denoise 0.58` sigma, `--diff-diffusion auto`, `--audio none` + MAGI-2 `F2` WAV) | **`1m04s`**\* (`64.2s`; `0.77 / 13.45 / 12.42 / 5.33s`) | **`7m44s`**\* (`463.9s`) | **`hit`**\* (`prompt_ms=7.9 ms`) | `13.02 GiB` (`13.74 GiB`) | **`21.89 Wh`** (`19.38 + 2.51`) | **MAGI-2 44.1 kHz** (`-30.0 / -8.9`) | **`0.9604` / `32.06 dB`** |
+
+> **\* Methodological disclosure on `H3` timing & `†` stage sums**:
+> - `Summed Stage Time` (`463.9s` / `509.8s`) and `Summed Energy` sum `F2` + `H3`/`H2` wall times and energy directly; they exclude the separate ~1–2s FFmpeg Lanczos resample (`F2 → 544p/24fps`) and final audio mux step.
+> - `H3` shared an isolated `TELA_CACHE` with `H1` on the same prompt, so `tela` logged `cache prompt=hit (prompt_ms=7.9 ms)` and spent `13.45s` encoding the canvas video only. Without a pre-cached H3 prompt embedding, adding `~22s` (warm OS disk, matching `H2`'s `enc - guide`) or `~78.4s` (cold OS disk, matching `H1`'s `prompt_ms`) yields an estimated uncached summed time of **`~8m06s` (warm OS)** to **`~9m02s` (cold OS)** (uncached H3 energy was not directly measured) — still faster than MAGI-2 10-step `F1` (`9m28s`) while outputting **`960×544 / 24fps`** (`1.3×` pixels, `1.92×` framerate) and native 44.1 kHz MAGI-2 audio (`cmp_11`, `cmp_12`).

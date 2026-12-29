@@ -269,6 +269,147 @@
           "subtitle": "848x480 12.5fps | 11m35s warm* (10m42s warm txt) | 50.9s/st | Q4 txt"
         }
       ]
+    },
+    {
+      "output": "cmp_09_5070Ti_side_jumprope_16vs12vs10_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "25/2",
+      "audio_idx": 3,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "23_RTX5070Ti_K48_S1_16st_Euler_side_jumprope.mp4",
+          "title": "1. 16-step Euler Ref (K*=48, Non-Approx)",
+          "subtitle": "DiT 13m07s | E2E 14m12s warm | 49.0s/st | 48.7 Wh | Ref"
+        },
+        {
+          "path": "24_RTX5070Ti_K48_S2_12st_Hybrid_side_jumprope.mp4",
+          "title": "2. 12-step Uniform Hybrid (r_vid=0.30)",
+          "subtitle": "DiT 9m50s | E2E 10m53s warm | SSIM 0.9205 (23.65 dB)"
+        },
+        {
+          "path": "25_RTX5070Ti_K48_S3_10st_Warp125_Hybrid_side_jumprope.mp4",
+          "title": "3. 10-step Warp p=1.25 Hybrid (r_vid=0.30)",
+          "subtitle": "DiT 8m12s | E2E 9m15s warm | SSIM 0.9228 (24.64 dB) | 30.7 Wh"
+        },
+        {
+          "path": "26_RTX5070Ti_K48_S4_10st_Warp125_EulerVid_AB2Aud_side_jumprope.mp4",
+          "title": "4. 10-step Warp p=1.25 EulerVid + AB2Aud",
+          "subtitle": "DiT 8m12s | E2E 9m15s warm | 0.9231 (24.66 dB) | 1.60x DiT"
+        }
+      ]
+    },
+    {
+      "output": "cmp_10_5070Ti_side_jumprope_16vs10_zoom_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "25/2",
+      "audio_idx": 2,
+      "poster_sec": 2.6,
+      "panels": [
+        {
+          "path": "23_RTX5070Ti_K48_S1_16st_Euler_side_jumprope.mp4",
+          "title": "1. 16-step Euler Ref (DiT 13m07s)",
+          "subtitle": "E2E 14m12s warm | 49.0s/st | 11.93G VRAM | Reference"
+        },
+        {
+          "path": "25_RTX5070Ti_K48_S3_10st_Warp125_Hybrid_side_jumprope.mp4",
+          "title": "2. 10-step p=1.25 Hybrid (DiT 8m12s)",
+          "subtitle": "E2E 9m15s warm | SSIM 0.9228 | 24.64 dB | 30.7 Wh"
+        },
+        {
+          "path": "26_RTX5070Ti_K48_S4_10st_Warp125_EulerVid_AB2Aud_side_jumprope.mp4",
+          "title": "3. 10-step p=1.25 EulerVid+AB2Aud (DiT 8m12s)",
+          "subtitle": "E2E 9m15s warm | SSIM 0.9231 | 24.66 dB | 1.60x DiT vs #1"
+        }
+      ],
+      "zoom_split": {
+        "left_idx": 0,
+        "right_idx": 2,
+        "mode": "side_by_side",
+        "zoom": 2.2,
+        "x_center": 0.56,
+        "y_center": 0.30,
+        "title": "4. 2.2x Profile Face: 16st Ref (L) vs 10st S4 (R)",
+        "subtitle": "Same profile crop side-by-side (5070 Ti 16GB, seed=42)"
+      }
+    },
+    {
+      "output": "cmp_11_5070Ti_FEM_MAGI2_vs_H3_Hybrid_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "24",
+      "audio_idx": 3,
+      "poster_sec": 2.5,
+      "panels": [
+        {
+          "path": "28_RTX5070Ti_v5_F2_6st_Draft_FEM_SportsBra.mp4",
+          "title": "1. MAGI-2 6-step Draft (480p 12.5fps)",
+          "subtitle": "DiT 5m41s | E2E 6m40s warm | 19.4 Wh | SSIM 0.942 vs #2"
+        },
+        {
+          "path": "27_RTX5070Ti_v5_F1_10st_Warp125_FEM_SportsBra.mp4",
+          "title": "2. MAGI-2 10-step p=1.25 (480p 12.5fps)",
+          "subtitle": "DiT 8m27s | E2E 9m28s warm | 48.3s/st (v5) | 31.1 Wh"
+        },
+        {
+          "path": "30_RTX5070Ti_H2_MAGI6st_to_H3_PathB_GuideVideo_544p24fps.mp4",
+          "title": "3. MAGI 6st -> H3 Path B Guide (544p 24fps)",
+          "subtitle": "+1m50s (8m30s sum) | 24.0 Wh | 0.922 vs #1(544p Lanczos)"
+        },
+        {
+          "path": "31_RTX5070Ti_H3_MAGI6st_to_H3_PathA_CanvasV2V_544p24fps.mp4",
+          "title": "4. MAGI 6st -> H3 Path A Canvas (544p 24fps)",
+          "subtitle": "+1m04s (p-hit, 7m44s) | 21.9 Wh | 0.960 vs #1(544p Lanczos)"
+        }
+      ]
+    },
+    {
+      "output": "cmp_12_5070Ti_FEM_H1Solo_vs_MAGI2_vs_Hybrids_2x2.mp4",
+      "layout": "grid2x2",
+      "cell_w": 640,
+      "cell_h": 362,
+      "header_h": 64,
+      "title_size": 20,
+      "sub_size": 14,
+      "fps": "24",
+      "audio_idx": 3,
+      "poster_sec": 2.5,
+      "panels": [
+        {
+          "path": "29_RTX5070Ti_H1_H3_Solo_FEM_544p24fps.mp4",
+          "title": "1. MiniMax H3 Solo (544p 24fps, no MAGI)",
+          "subtitle": "2m31s total (DiT 24.8s) | 2.9 Wh | H3 native 32kHz audio"
+        },
+        {
+          "path": "27_RTX5070Ti_v5_F1_10st_Warp125_FEM_SportsBra.mp4",
+          "title": "2. MAGI-2 10-step p=1.25 FEM (480p 12.5fps)",
+          "subtitle": "9m28s warm (DiT 8m27s) | 31.1 Wh | 44.1kHz native audio"
+        },
+        {
+          "path": "30_RTX5070Ti_H2_MAGI6st_to_H3_PathB_GuideVideo_544p24fps.mp4",
+          "title": "3. MAGI 6st -> H3 Path B Guide (544p 24fps)",
+          "subtitle": "8m30s sum | 24.0 Wh | 482B motion + H3 texture/audio"
+        },
+        {
+          "path": "31_RTX5070Ti_H3_MAGI6st_to_H3_PathA_CanvasV2V_544p24fps.mp4",
+          "title": "4. MAGI 6st -> H3 Path A Canvas (544p 24fps)",
+          "subtitle": "7m44s (H3 p-hit) | 21.9 Wh | 482B motion + MAGI 44.1kHz"
+        }
+      ]
     }
   ]
 }

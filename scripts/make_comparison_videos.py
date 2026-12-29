@@ -136,21 +136,36 @@ def build_comparison(
         li = int(zoom_split["left_idx"])
         ri = int(zoom_split["right_idx"])
         zoom = float(zoom_split.get("zoom", 2.2))
+        x_center = float(zoom_split.get("x_center", 0.5))
         y_center = float(zoom_split.get("y_center", 0.36))
+        zmode = zoom_split.get("mode", "split")
         half_w = (cell_w // 2) - ((cell_w // 2) % 2)
         t1 = escape_drawtext_val(zoom_split.get("title", "4. Zoom Comparison (Left vs Right)"))
         t2 = escape_drawtext_val(zoom_split.get("subtitle", f"{zoom:.1f}x center crop"))
-        # Crop centered zoom region from each source, scale to half_w x cell_h, hstack, add header
-        filters.append(
-            f"[{li}:v]setpts=PTS-STARTPTS,"
-            f"crop=iw/{zoom}:ih/{zoom}:(iw-iw/{zoom})/2:max(0\\,min(ih-ih/{zoom}\\,ih*{y_center}-ih/{zoom}/2)),"
-            f"scale={cell_w}:{cell_h}:flags=lanczos,crop={half_w}:{cell_h}:0:0,setsar=1[zl]"
-        )
-        filters.append(
-            f"[{ri}:v]setpts=PTS-STARTPTS,"
-            f"crop=iw/{zoom}:ih/{zoom}:(iw-iw/{zoom})/2:max(0\\,min(ih-ih/{zoom}\\,ih*{y_center}-ih/{zoom}/2)),"
-            f"scale={cell_w}:{cell_h}:flags=lanczos,crop={half_w}:{cell_h}:{cell_w - half_w}:0,setsar=1[zr]"
-        )
+        if zmode == "side_by_side":
+            # Same centered subject crop (matching half_w x cell_h aspect) from both inputs side by side
+            crop_expr = (
+                f"crop=iw/{zoom * 2.0}:ih/{zoom}:"
+                f"max(0\\,min(iw-iw/{zoom * 2.0}\\,iw*{x_center}-iw/{zoom * 4.0})):"
+                f"max(0\\,min(ih-ih/{zoom}\\,ih*{y_center}-ih/{zoom}/2)),"
+                f"scale={half_w}:{cell_h}:flags=lanczos,setsar=1"
+            )
+            filters.append(f"[{li}:v]setpts=PTS-STARTPTS,{crop_expr}[zl]")
+            filters.append(f"[{ri}:v]setpts=PTS-STARTPTS,{crop_expr}[zr]")
+        elif zmode == "split":
+            # Split-screen wipe: left half of left_idx vs right half of right_idx
+            filters.append(
+                f"[{li}:v]setpts=PTS-STARTPTS,"
+                f"crop=iw/{zoom}:ih/{zoom}:(iw-iw/{zoom})/2:max(0\\,min(ih-ih/{zoom}\\,ih*{y_center}-ih/{zoom}/2)),"
+                f"scale={cell_w}:{cell_h}:flags=lanczos,crop={half_w}:{cell_h}:0:0,setsar=1[zl]"
+            )
+            filters.append(
+                f"[{ri}:v]setpts=PTS-STARTPTS,"
+                f"crop=iw/{zoom}:ih/{zoom}:(iw-iw/{zoom})/2:max(0\\,min(ih-ih/{zoom}\\,ih*{y_center}-ih/{zoom}/2)),"
+                f"scale={cell_w}:{cell_h}:flags=lanczos,crop={half_w}:{cell_h}:{cell_w - half_w}:0,setsar=1[zr]"
+            )
+        else:
+            raise ValueError(f"Unsupported zoom_split mode: {zmode!r}")
         filters.append(
             f"[zl][zr]hstack=inputs=2,"
             f"drawbox=x={half_w - 1}:y=0:w=2:h={cell_h}:color=0xFFE066:t=fill,"
