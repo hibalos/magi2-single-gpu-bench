@@ -3,7 +3,7 @@
 **[English](#english) | [日本語](#日本語)**
 
 ![RTX PRO 6000 (96GB) vs Physical RTX 5070 Ti (16GB Windows) 2x2 Comparison](comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.png)
-*Cross-GPU 2×2 comparison (`comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4`, 44.1 kHz stereo audio included): RTX PRO 6000 (96GB Linux, BF16 text encoder) vs Physical RTX 5070 Ti (16GB Windows 11, Q4_K_M text encoder) on the same prompt & seed (`SSIM 0.925` 16-step / `SSIM 0.920, 25.81 dB` 12-step AB2). All comparison MP4s are downscaled/re-encoded for multi-panel viewing; individual source renders are raw model outputs with no RIFE interpolation, no upscaling, and no post-dubbed audio.*
+*Cross-GPU 2×2 comparison ([▶ Download / Watch MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4) · [Repo file](comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4), 44.1 kHz stereo audio included): RTX PRO 6000 (96GB Linux, BF16 text encoder) vs Physical RTX 5070 Ti (16GB Windows 11, Q4_K_M text encoder) on the same prompt & seed (`SSIM 0.925` 16-step / `SSIM 0.920, 25.81 dB` 12-step AB2). All comparison MP4s are downscaled/re-encoded for multi-panel viewing; individual source renders are raw model outputs with no RIFE interpolation, no upscaling, and no post-dubbed audio.*
 
 ---
 
@@ -65,6 +65,26 @@ Sand AI's **482B** joint video+audio model **MAGI-2** officially specifies **8×
      ```
    - *GUI vs CLI*: `scripts/run_benchmark.py` runs standalone headless via the wrapper backend. To use inside a live ComfyUI GUI server, call `install(...)` once at startup and launch ComfyUI with `--cache-classic` + `keep_cache=True`.
 
+### Comparison Video Gallery (All 8 MP4s with 44.1 kHz Audio)
+
+Click any preview thumbnail below (or the Release links in the table) to open/download the full comparison MP4 directly from [Release `v1.0.0`](https://github.com/hibalos/magi2-single-gpu-bench/releases/tag/v1.0.0).
+
+| Preview (Click to Open MP4) | Preview (Click to Open MP4) |
+|---|---|
+| [![cmp_02 Water Whale 25fps](comparisons/cmp_02_PRO6000_25fps_whale_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_02_PRO6000_25fps_whale_2x2.mp4)<br>**`cmp_02`**: PRO 6000 25fps Water Whale `12m16s → 9m32s → 8m06s` + 480p 12-step | [![cmp_05 Cross-GPU 96GB vs 16GB](comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4)<br>**`cmp_05`**: PRO 6000 (96GB) vs Physical RTX 5070 Ti (16GB) — `SSIM 0.925 / 0.920` |
+| [![cmp_03 25fps 16 vs 12 + Face Zoom](comparisons/cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4)<br>**`cmp_03`**: PRO 6000 25fps `8m02s → 6m06s` + 2.3× Face Zoom (AB2 vs Euler) | [![cmp_07 5070 Ti Whale Progression](comparisons/cmp_07_5070Ti_whale_progression_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_07_5070Ti_whale_progression_2x2.mp4)<br>**`cmp_07`**: Physical 5070 Ti `33m29s → 22m02s → 11m35s warm*` + PRO 6000 Ref |
+
+| # | Comparison Video | Layout | Content Summary | Direct MP4 (`v1.0.0`) | Repo File |
+|---|---|---|---|---|---|
+| 1 | `cmp_01_PRO6000_25fps_taiko_2x2.mp4` | `2×2` (`1282×860`) | PRO 6000 Taiko 25fps 4-stage (`12m11s → 10m11s → 9m30s → 8m04s`) | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_01_PRO6000_25fps_taiko_2x2.mp4) | [blob](comparisons/cmp_01_PRO6000_25fps_taiko_2x2.mp4) |
+| 2 | `cmp_02_PRO6000_25fps_whale_2x2.mp4` | `2×2` (`1282×860`) | PRO 6000 Water Whale 25fps (`12m16s → 9m32s → 8m06s`) + 480p 12-step | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_02_PRO6000_25fps_whale_2x2.mp4) | [blob](comparisons/cmp_02_PRO6000_25fps_whale_2x2.mp4) |
+| 3 | `cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4` | `2×2` (`1282×860`) | PRO 6000 Jump Rope 25fps (`8m02s` vs `6m06s` AB2/Euler) + 2.3× face zoom | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4) | [blob](comparisons/cmp_03_PRO6000_25fps_jumprope_16vs12_2x2.mp4) |
+| 4 | `cmp_04_PRO6000_480p_jumprope_2x2.mp4` | `2×2` (`1282×852`) | PRO 6000 Jump Rope 480p (`T1` Non-Approx / `T2` Sage2++ / `T3` AB2 / `T4` Euler) | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_04_PRO6000_480p_jumprope_2x2.mp4) | [blob](comparisons/cmp_04_PRO6000_480p_jumprope_2x2.mp4) |
+| 5 | `cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4` | `2×2` (`1282×852`) | **Cross-GPU**: PRO 6000 (96GB) vs Physical 5070 Ti (16GB) 16st & 12st AB2 | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4) | [blob](comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4) |
+| 6 | `cmp_06_5070Ti_480p_jumprope_16vs12_2x2.mp4` | `2×2` (`1282×852`) | Physical 5070 Ti G3 (`16st` vs `12st` AB2/Euler) + 2.3× face zoom | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_06_5070Ti_480p_jumprope_16vs12_2x2.mp4) | [blob](comparisons/cmp_06_5070Ti_480p_jumprope_16vs12_2x2.mp4) |
+| 7 | `cmp_07_5070Ti_whale_progression_2x2.mp4` | `2×2` (`1282×852`) | Physical 5070 Ti Whale (`33m29s → 22m02s → 11m35s warm*`) + PRO 6000 Ref | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_07_5070Ti_whale_progression_2x2.mp4) | [blob](comparisons/cmp_07_5070Ti_whale_progression_2x2.mp4) |
+| 8 | `cmp_08_PRO6000_vs_5070Ti_whale_480p_vstack.mp4` | `vstack` (`848×1088`) | Native-width vertical Whale comparison: PRO 6000 vs Physical 5070 Ti | [▶ MP4](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_08_PRO6000_vs_5070Ti_whale_480p_vstack.mp4) | [blob](comparisons/cmp_08_PRO6000_vs_5070Ti_whale_480p_vstack.mp4) |
+
 ### Repository Structure, Raw Data & License
 - [docs/BENCHMARKS.md](docs/BENCHMARKS.md) — Complete empirical tables (PRO 6000 + RTX 5070 Ti Phases 0–4), layer breakdowns, SSIM/PSNR, audio sync, and storage probes
 - [docs/LINUX_96GB_GUIDE.md](docs/LINUX_96GB_GUIDE.md) — Linux 96GB + SageAttention 2++ (`sm_120`) build & reproduction guide
@@ -82,8 +102,6 @@ Sand AI's **482B** joint video+audio model **MAGI-2** officially specifies **8×
 
 ### 概要
 公式 BF16 推論で「約 240GB 級 GPU × 8 枚」を要求する 482B 動画＋音声モデル **MAGI-2**（量子化版 `MAGI-2-INT4-ConvRot`, 244.85 GB / 228.04 GiB）を、`mesmerlord/ComfyUI-MAGI2Wrapper` ベースで **単一 GPU（96GB Linux / 16GB Windows 実機）** の両環境で極限最適化・完全完走・再現パッケージ化したリポジトリです。
-
-![PRO 6000 25fps 水のクジラ 2x2 比較プレビュー](comparisons/cmp_02_PRO6000_25fps_whale_2x2.png)
 
 ### 実測ハイライト（全単体出力：5.20 秒・44.1 kHz ステレオ音つき・補間/アップスケール/後付け音なし）
 
@@ -107,6 +125,17 @@ Sand AI's **482B** joint video+audio model **MAGI-2** officially specifies **8×
    - Win32 `FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` 直接 I/O＋第 2 SSD の 25% Zstd 無劣化サイドカー＋`v4`（12M ブロック・16M ピース・先読み 3.5 GiB/4t・Zstd 4t・Staging 2t・Unchunked SDPA）でディスク待ちを完全隠蔽（`55.08s/step`）。
    - さらに **PCIe Attention-Overlap**（Attention 計算中に次層エキスパート 28 バッチ＝1.33 GiB を非同期 H2D 先送り）＋ **`vram_cache_gb=5.25` ウォーム常駐** で、定常 **`50.84 s/step`**（2-step プローブ `50.25s/step`、素 `d24a32a` Step 2 比 **`4.33–4.38×`**、GPU 使用率 **`97.9–98.1%`**、ピーク VRAM **`11.1 GiB`**、OOM 0、ウォーム 36 ステップ中ページング **`0.000`**）を達成し、**16-step `15分03秒`（Warm）/ `16分31秒`（Cold）**、**12-step AB2 `11分36秒`（Warm・DiT `10分16秒`）** まで短縮しました！
    - しかも **96GB PRO 6000（BF16 テキスト）と物理 16GB RTX 5070 Ti（Q4_K_M テキスト）の同題材比較で `SSIM 0.925`（16-step）／`SSIM 0.920 / 25.81 dB`（12-step AB2）** という極めて高い再現性を実証しました。
+
+### 比較動画ギャラリー（全 8 本・44.1 kHz ステレオ音つき）
+
+各サムネイルをクリックすると [Release `v1.0.0`](https://github.com/hibalos/magi2-single-gpu-bench/releases/tag/v1.0.0) の比較動画 MP4 を直接開けます（一括ダウンロード用 ZIP も Release に同梱）。
+
+| プレビュー（クリックで MP4 を開く） | プレビュー（クリックで MP4 を開く） |
+|---|---|
+| [![cmp_02 水のクジラ 25fps](comparisons/cmp_02_PRO6000_25fps_whale_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_02_PRO6000_25fps_whale_2x2.mp4)<br>**`cmp_02`**: PRO 6000 25fps 水のクジラ `12m16s → 9m32s → 8m06s` ＋ 480p 12-step | [![cmp_05 96GB vs 16GB 直接比較](comparisons/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_05_PRO6000_vs_5070Ti_480p_jumprope_2x2.mp4)<br>**`cmp_05`**: PRO 6000 (96GB) vs 物理 RTX 5070 Ti (16GB) — `SSIM 0.925 / 0.920` |
+| [![cmp_01 和太鼓 25fps 4段階](comparisons/cmp_01_PRO6000_25fps_taiko_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_01_PRO6000_25fps_taiko_2x2.mp4)<br>**`cmp_01`**: PRO 6000 25fps 和太鼓 4 段階（`12m11s → 10m11s → 9m30s → 8m04s`） | [![cmp_06 5070 Ti 16vs12＋2.3倍拡大](comparisons/cmp_06_5070Ti_480p_jumprope_16vs12_2x2.png)](https://github.com/hibalos/magi2-single-gpu-bench/releases/download/v1.0.0/cmp_06_5070Ti_480p_jumprope_16vs12_2x2.mp4)<br>**`cmp_06`**: 物理 RTX 5070 Ti 16GB 内 `16-step vs 12-step AB2/Euler` ＋ 2.3 倍顔拡大 |
+
+- 全 8 本の一覧・直接リンク：[Release `v1.0.0`](https://github.com/hibalos/magi2-single-gpu-bench/releases/tag/v1.0.0) または上部の [Comparison Video Gallery](#comparison-video-gallery-all-8-mp4s-with-441-khz-audio) 参照。
 
 ### ドキュメント・実測データ・ライセンス
 - Linux 96GB 再現ガイド：[docs/LINUX_96GB_GUIDE.md](docs/LINUX_96GB_GUIDE.md)
